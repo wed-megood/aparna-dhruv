@@ -84,3 +84,19 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) { resume = !audio.paused; audio.pause(); }
   else if (resume) startMusic();
 });
+/* ---------- Open Invitation cover ---------- */
+const cover = document.getElementById("cover");
+if (cover) {
+  const page = document.querySelector("main");
+  const openButton = document.getElementById("openInvite");
+  cover.hidden = false;
+  page.inert = true;
+  document.body.classList.add("cover-on");
+  openButton.focus();
+  openButton.addEventListener("click", () => {
+    page.inert = false;
+    document.body.classList.remove("cover-on");
+    cover.classList.add("is-open");
+    setTimeout(() => cover.remove(), 800);
+  });
+}
